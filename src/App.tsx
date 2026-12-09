@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, Routes, Route, useLocation } from 'react-router-dom';
 import { Project } from './types';
 import Header from './components/Header';
-import { MessageCircle } from 'lucide-react';
 import Footer from './components/Footer';
 import BudgetModal from './components/BudgetModal';
 import HomePage from './pages/HomePage';
@@ -11,13 +10,44 @@ import PortfolioPage from './pages/PortfolioPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import BriefingPage from './pages/BriefingPage';
+import { getPageMetadata } from './seo';
+
+function updateHeadTag(tag: HTMLElement, selector: string, attribute: string, value?: string) {
+  const existing = document.head.querySelector(selector);
+
+  if (!value) {
+    existing?.remove();
+    return;
+  }
+
+  const element = existing ?? tag;
+  element.setAttribute(attribute, value);
+  if (!existing) document.head.append(element);
+}
 
 export default function App() {
   const [budgetOpen, setBudgetOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const location = useLocation();
-  const isBriefingRoute = location.pathname === '/briefing';
+  const { pathname } = useLocation();
+  const isBriefingRoute = /^\/briefing\/*$/i.test(pathname);
+
+  useEffect(() => {
+    const { title, description, canonical, robots } = getPageMetadata(pathname);
+    document.title = title;
+
+    const descriptionTag = document.createElement('meta');
+    descriptionTag.name = 'description';
+    updateHeadTag(descriptionTag, 'meta[name="description"]', 'content', description);
+
+    const robotsTag = document.createElement('meta');
+    robotsTag.name = 'robots';
+    updateHeadTag(robotsTag, 'meta[name="robots"]', 'content', robots);
+
+    const canonicalTag = document.createElement('link');
+    canonicalTag.rel = 'canonical';
+    updateHeadTag(canonicalTag, 'link[rel="canonical"]', 'href', canonical);
+  }, [pathname]);
 
   return (
     <div className="min-h-screen bg-[#050505] text-[#e5e2e1] font-sans overflow-x-hidden flex flex-col justify-between selection:bg-[#00E0FF]/30 selection:text-white">
@@ -42,7 +72,12 @@ export default function App() {
           <Route path="/sobre" element={<AboutPage />} />
           <Route path="/contato" element={<ContactPage />} />
           <Route path="/briefing" element={<BriefingPage />} />
-          <Route path="*" element={<HomePage onOpenBudget={() => setBudgetOpen(true)} />} />
+          <Route path="*" element={
+            <section className="mx-auto max-w-4xl px-6 py-24 text-center">
+              <h1 className="font-display text-4xl font-black text-white">Página não encontrada</h1>
+              <Link to="/" className="mt-6 inline-block text-cyan-300 underline">Voltar ao início</Link>
+            </section>
+          } />
         </Routes>
       </main>
 

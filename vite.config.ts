@@ -11,6 +11,7 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
+        workbox: { navigateFallbackAllowlist: [/^\/(?:\?.*)?$/] },
         manifest: {
           name: 'Ícone Digital | Agência Premium',
           short_name: 'Ícone Digital',
