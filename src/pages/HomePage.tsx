@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { SERVICES, DIFFERENTIALS, PROCESS_STEPS, PORTFOLIO_PROJECTS, TESTIMONIALS } from '../data';
 import { Project } from '../types';
 import { 
@@ -167,12 +167,12 @@ export default function HomePage({ onOpenBudget }: HomePageProps) {
                   </p>
                 </div>
 
-                <button 
-                  onClick={() => navigate('/servicos')}
+                <Link
+                  to={srv.id === 'creation-sites' ? '/criacao-de-sites' : '/servicos'}
                   className="mt-auto pt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#8A3FFC] group-hover:text-white transition-colors duration-200"
                 >
-                  Saiba mais <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-                </button>
+                  Saiba mais sobre {srv.title} <ArrowRight aria-hidden="true" className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
             );
           })}

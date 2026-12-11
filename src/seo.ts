@@ -9,6 +9,10 @@ export const publicPages = {
     title: 'Serviços de Criação de Sites, Apps e Automações | Ícone Digital',
     description: 'Conheça os serviços da Ícone Digital em criação de sites e landing pages, desenvolvimento de aplicativos e sistemas web, tráfego pago e automação com IA.',
   },
+  '/criacao-de-sites': {
+    title: 'Criação de Sites para Empresas | Agência Ícone Digital',
+    description: 'Solicite um orçamento para criar um site institucional ou landing page. Design responsivo, SEO técnico e captação de contatos por formulário ou WhatsApp.',
+  },
   '/portfolio': {
     title: 'Portfólio de Aplicativos e Sistemas Web | Ícone Digital',
     description: 'Veja projetos da Agência Ícone Digital, incluindo o aplicativo FéConecta, a plataforma AppiFarma e o Cardápio SaaS.',

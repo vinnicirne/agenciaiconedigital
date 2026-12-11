@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { SERVICES } from '../data';
 import { Service } from '../types';
 import { 
@@ -29,13 +30,11 @@ export default function ServicesPage({ onOpenBudget }: ServicesPageProps) {
           </div>
 
           <h1 className="font-display text-[2.5rem] leading-[1] sm:text-5xl md:text-7xl font-black tracking-tighter text-white uppercase break-words">
-            Engenharia <br/>
-            de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00E0FF] to-[#8A3FFC] text-glow-blue">Interfaces</span> <br/>
-            e Negócios.
+            Sites, apps e <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00E0FF] to-[#8A3FFC] text-glow-blue">sistemas web</span> para empresas
           </h1>
 
           <p className="text-gray-400 font-light text-sm sm:text-base leading-relaxed">
-            Desenvolvemos ecossistemas complexos sob os mais rigorosos padrões de arquitetura modernos. Cada aplicação entregue carrega velocidade de ponta, design system consistente, SEO nativo refinado e integridade de segurança inatacável.
+            Desenvolvemos sites, aplicativos e sistemas web sob medida. Conheça também nossos serviços de automação e tráfego pago.
           </p>
 
           <button
@@ -134,6 +133,11 @@ export default function ServicesPage({ onOpenBudget }: ServicesPageProps) {
               <p className="text-[#bac9cd] font-light text-sm sm:text-base leading-relaxed">
                 {selectedService.detailedDescription || selectedService.description}
               </p>
+              {selectedService.id === 'creation-sites' && (
+                <Link to="/criacao-de-sites" className="inline-block text-sm font-semibold text-[#00E0FF] hover:underline">
+                  Criação de sites para empresas
+                </Link>
+              )}
             </div>
 
             <div className="h-px bg-white/5" />

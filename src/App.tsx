@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import BudgetModal from './components/BudgetModal';
 import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
+import WebsiteDesignPage from './pages/WebsiteDesignPage';
 import PortfolioPage from './pages/PortfolioPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
@@ -62,6 +63,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage onOpenBudget={() => setBudgetOpen(true)} />} />
           <Route path="/servicos" element={<ServicesPage onOpenBudget={() => setBudgetOpen(true)} />} />
+          <Route path="/criacao-de-sites" element={<WebsiteDesignPage onOpenBudget={() => setBudgetOpen(true)} />} />
           <Route path="/portfolio" element={
             <PortfolioPage 
               selectedProject={selectedProject} 
